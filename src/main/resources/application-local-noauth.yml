@@ -1,0 +1,14 @@
+app:
+  security:
+    disabled: true
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost/local-noauth
+
+server:
+  port: 9090
+

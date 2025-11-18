@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "Task Manager API Flow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "1b4ef9a0-bf4b-4453-8ed4-collection"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9090"
+    },
+    {
+      "key": "projectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "taskId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"API Project\",\n  \"description\": \"First project\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Project (missing name -> 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Missing name\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Project",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Project (not found -> 404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"API Project Updated\",\n  \"description\": \"Updated desc\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Task A\",\n  \"description\": \"Task desc\",\n  \"status\": \"TODO\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/tasks"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Task (invalid status -> 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Task bad\",\n  \"description\": \"Bad enum\",\n  \"status\": \"INVALID\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/tasks"
+          },
+          "response": []
+        },
+        {
+          "name": "List Tasks (with status filter)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/tasks?status=TODO"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task (wrong project -> 404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/tasks/{{taskId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Task A\",\n  \"description\": \"Task desc updated\",\n  \"status\": \"IN_PROGRESS\",\n  \"assignee\": \"dev1\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task (wrong project -> 404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Task\",\n  \"description\": \"desc\",\n  \"status\": \"DONE\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/tasks/{{taskId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/tasks/{{taskId}}"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
